@@ -442,6 +442,10 @@ namespace RoundwoodJoinery::Utils
 
     Eigen::Matrix4d ComputeCurveToCurveTransformation(const std::vector<Eigen::Vector3d>& sourceCurve, const std::vector<Eigen::Vector3d>& targetCurve)
     {
+        if (sourceCurve.empty() || targetCurve.empty())
+        {
+            return Eigen::Matrix4d::Identity();
+        }
         cpd::Matrix source(sourceCurve.size(), 3);
         cpd::Matrix target(targetCurve.size(), 3);
 
