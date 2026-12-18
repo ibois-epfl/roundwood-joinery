@@ -1,0 +1,160 @@
+{
+    "name": "RWJ_visualize_joinery",
+    "nickname": "RWJ_visualize_joinery",
+    "category": "Roundwood Joinery",
+    "subcategory": "analysis",
+    "description": "This component visualises a deserialized joinery by exposing all its joints, skeleton correspondences, face outlines, normals, areas, and section data.",
+    "exposure": 4,
+    "instanceGuid": "7e31c67c-eff7-43d3-9842-4c32bac26dae",
+    "ghpython": {
+        "hideOutput": true,
+        "hideInput": true,
+        "isAdvancedMode": true,
+        "marshalOutGuids": true,
+        "iconDisplay": 2,
+        "inputParameters": [
+            {
+                "name": "i_joinery",
+                "nickname": "i_joinery",
+                "description": "The deserialized joinery (a list of JointGroup objects) to visualise.",
+                "optional": false,
+                "allowTreeAccess": true,
+                "showTypeHints": true,
+                "scriptParamAccess": "list",
+                "wireDisplay": "default",
+                "sourceCount": 0,
+                "typeHintID": "none"
+            }
+        ],
+        "outputParameters": [
+            {
+                "name": "o_joints",
+                "nickname": "o_joints",
+                "description": "The JointGroup objects passed through for downstream chaining.",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_joint_centers",
+                "nickname": "o_joint_centers",
+                "description": "The center point of each joint, as a datatree (group > joint).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_skeleton",
+                "nickname": "o_skeleton",
+                "description": "The closest point on the skeleton for each joint, as a datatree (group > joint).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_remaining_areas",
+                "nickname": "o_remaining_areas",
+                "description": "The remaining area of the beam under each joint, as a datatree (group > joint).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_remaining_inertias",
+                "nickname": "o_remaining_inertias",
+                "description": "The remaining inertia of the beam under each joint, as a datatree (group > joint).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_remaining_section_outlines",
+                "nickname": "o_remaining_section_outlines",
+                "description": "The remaining section outline polyline under each joint, as a datatree (group > joint).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_initial_section_outlines",
+                "nickname": "o_initial_section_outlines",
+                "description": "The initial section outline polyline under each joint, as a datatree (group > joint).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_joint_face_outlines",
+                "nickname": "o_joint_face_outlines",
+                "description": "The corner outline polyline of each joint face, as a datatree (group > joint > face).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_joint_face_centers",
+                "nickname": "o_joint_face_centers",
+                "description": "The center point of each joint face, as a datatree (group > joint > face).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_joint_face_normals",
+                "nickname": "o_joint_face_normals",
+                "description": "The normal vector of each joint face, as a datatree (group > joint > face).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_target_areas",
+                "nickname": "o_target_areas",
+                "description": "The target area of each joint face, as a datatree (group > joint > face).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_current_areas",
+                "nickname": "o_current_areas",
+                "description": "The current (achieved) area of each joint face, as a datatree (group > joint > face).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_max_allowable_depths",
+                "nickname": "o_max_allowable_depths",
+                "description": "The maximum allowable projection depth of each joint face, as a datatree (group > joint > face).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_projected_points",
+                "nickname": "o_projected_points",
+                "description": "The beam point-cloud points projected onto each joint face, as a datatree (group > joint > face > point).",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_group_centroids",
+                "nickname": "o_group_centroids",
+                "description": "The centroid of each joint group, as a list.",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            },
+            {
+                "name": "o_dof_vectors",
+                "nickname": "o_dof_vectors",
+                "description": "The degree-of-freedom vector of each joint group, as a list.",
+                "optional": false,
+                "sourceCount": 0,
+                "graft": false
+            }
+        ]
+    }
+}
