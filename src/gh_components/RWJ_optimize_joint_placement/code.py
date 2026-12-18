@@ -26,6 +26,14 @@ class RWJ_optimize_joint_placement(component):
             i_initial_gain: float,
             i_path_save_file: str) -> typing.List[rwj.JointGroup]:
 
+        if i_joinery is None or len(i_joinery) == 0:
+            return []
+        if i_point_cloud is None:
+            return []
+        if i_reference_diameter is None or i_reference_diameter <= 0:
+            return []
+        if i_initial_gain is None:
+            i_initial_gain = 1.0
         if i_n_steps is None:
             i_n_steps = 4
         if i_epsilon is None:
@@ -39,11 +47,12 @@ class RWJ_optimize_joint_placement(component):
         beam = rwj.Beam(i_reference_diameter, i_joinery, pc_skeleton, beam_point_cloud)
 
         if i_n_steps > 0:
+            radius_search = i_reference_diameter * 2
             if i_path_save_file:
                 path = str(i_path_save_file) + datetime.datetime.now().strftime("_%Y-%m-%d_%H-%M-%S") + ".csv"
-                transform_matrices = beam.compute_joint_group_optimisation(i_n_steps, i_epsilon, i_alpha_face_warping, i_initial_gain, path)
+                transform_matrices = beam.compute_joint_group_optimisation(i_n_steps, i_epsilon, i_alpha_face_warping, i_initial_gain, radius_search, path)
             else:
-                transform_matrices = beam.compute_joint_group_optimisation(i_n_steps, i_epsilon, i_alpha_face_warping, i_initial_gain)
+                transform_matrices = beam.compute_joint_group_optimisation(i_n_steps, i_epsilon, i_alpha_face_warping, i_initial_gain, radius_search)
 
             rh_transform_matrices = []
             for transform in transform_matrices:
