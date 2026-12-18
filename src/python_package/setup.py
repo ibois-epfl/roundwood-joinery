@@ -9,6 +9,7 @@ setup(
     packages=find_packages(),
     install_requires=[
         "numpy==2.0.2",
+        "diffCheck==2.0.0",
         # other dependencies...
     ],
     description="roundwood_joinery is a python package to optimize placement of joints in a roundwood elements.",
