@@ -120,7 +120,7 @@ namespace RoundwoodJoinery::Beam
             // Adaptive gain: reduce gain if RMSE starts increasing (oscillation detected)
             if (iteration > 0 && translationRMSE > previousRMSE) 
             {
-                gain = std::max(0.1, gain * 0.9);
+                gain = std::max(0.01, gain * 0.9);
             }
             previousRMSE = translationRMSE;
 
@@ -368,6 +368,13 @@ namespace RoundwoodJoinery::Beam
                 {
                     Eigen::Vector3d currentCenter = face->GetCenter();
                     double targetArea = face->GetTargetArea();
+                    Eigen::Vector3d normal = face->GetNormal();
+                    Eigen::Vector3d closestPointOnSkeleton = this->_FindClosestPointOnSkeleton(currentCenter);
+                    Eigen::Vector3d directionToSkeleton = (closestPointOnSkeleton - currentCenter).normalized();
+                    if (directionToSkeleton.dot(normal) > 0)
+                    {
+                        face->FlipNormal();
+                    }
                     std::vector<double> currentAreaAndDepths = face->ComputeCurrentAreaAndDepths(this->_pointCloud, radiusSearch, alphaForAreaComputations, face->GetMaxAllowableDepth());
                     double currentArea = currentAreaAndDepths[0];
                     double minProjectionDistance = currentAreaAndDepths[1];
